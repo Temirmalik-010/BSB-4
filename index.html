@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bufet</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 720px;
+      border-radius: 14px;
+      padding: 28px 32px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .clock {
+      font-size: 16px;
+      font-weight: 600;
+      color: #374151;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .product-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px 20px;
+      transition: border-color 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: #cbd5e1;
+    }
+
+    .product-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .product-img {
+      width: 48px;
+      height: 48px;
+      background-color: #e2e8f0;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .product-info h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 3px;
+    }
+
+    .product-info p {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .product-right {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-qty {
+      width: 34px;
+      height: 36px;
+      border: 1.5px solid #d1d5db;
+      background-color: #ffffff;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.15s;
+    }
+
+    .btn-qty:hover {
+      background-color: #f3f4f6;
+    }
+
+    .btn-qty:active {
+      transform: scale(0.95);
+    }
+
+    .qty-box {
+      width: 48px;
+      height: 36px;
+      border: 2px solid #2b6cb0;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .subtotal {
+      width: 85px;
+      text-align: right;
+      font-size: 17px;
+      font-weight: 700;
+      color: #2f855a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .divider {
+      height: 1.5px;
+      background-color: #e5e7eb;
+      margin: 22px 0 18px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .total-row span:first-child {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .total-price {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2f855a;
+    }
+
+    .order-btn {
+      width: 100%;
+      padding: 15px;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .order-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .order-btn:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h2>Mahsulotlar</h2>
+      <div class="clock" id="clock">Soat: 12:45:07</div>
+    </div>
+
+    <div class="product-list" id="productList">
+      <!-- Mahsulotlar JavaScript orqali yuklanadi -->
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="total-row">
+      <span>Jami:</span>
+      <span class="total-price" id="totalPrice">35 000 so‘m</span>
+    </div>
+
+    <button class="order-btn" onclick="placeOrder()">BUYURTMA BERISH</button>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Somsa", price: 6000, qty: 2 },
+      { id: 2, name: "Choy", price: 2000, qty: 1 },
+      { id: 3, name: "Shirinlik", price: 4500, qty: 0 },
+      { id: 4, name: "Salat", price: 7000, qty: 3 }
+    ];
+
+    function formatNumber(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
+
+    function renderProducts() {
+      const list = document.getElementById("productList");
+      list.innerHTML = "";
+      let total = 0;
+
+      products.forEach((item, index) => {
+        const subtotal = item.price * item.qty;
+        total += subtotal;
+
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="product-left">
+            <div class="product-img"></div>
+            <div class="product-info">
+              <h3>${item.name}</h3>
+              <p>${formatNumber(item.price)} so'm</p>
+            </div>
+          </div>
+          <div class="product-right">
+            <div class="controls">
+              <button class="btn-qty" onclick="changeQty(${index}, -1)">−</button>
+              <div class="qty-box">${item.qty}</div>
+              <button class="btn-qty" onclick="changeQty(${index}, 1)">+</button>
+            </div>
+            <div class="subtotal">${formatNumber(subtotal)}</div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      document.getElementById("totalPrice").textContent = `${formatNumber(total)} so‘m`;
+    }
+
+    function changeQty(index, delta) {
+      if (products[index].qty + delta >= 0) {
+        products[index].qty += delta;
+        renderProducts();
+      }
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, "0");
+      const m = String(now.getMinutes()).padStart(2, "0");
+      const s = String(now.getSeconds()).padStart(2, "0");
+      document.getElementById("clock").textContent = `Soat: ${h}:${m}:${s}`;
+    }
+
+    function placeOrder() {
+      const ordered = products.filter(p => p.qty > 0);
+      if (ordered.length === 0) {
+        alert("Iltimos, kamida bitta mahsulot tanlang!");
+        return;
+      }
+      const total = ordered.reduce((sum, p) => sum + p.price * p.qty, 0);
+      alert(`Buyurtmangiz qabul qilindi!\nJami summa: ${formatNumber(total)} so'm`);
+    }
+
+    renderProducts();
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+
+</body>
+</html>
